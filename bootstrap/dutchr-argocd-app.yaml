@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: git@github.com:nitish-iiitd/dutchr.git
-    targetRevision: b22c817926062a9ffaf400655d6c282ed88a6fca
+    targetRevision: 2862a183c35c5324dd7e7af3cee9f85ae0cc77ce
     path: Deployment/Helm/Dutchr
     helm:
       releaseName: dutchr
@@ -16,29 +16,27 @@ spec:
         value: gemini
       - name: backend.geminiModel
         value: gemini-3.5-flash-lite
-      # Daily database backup, copied to Cloudflare R2. The R2 endpoint and keys are in dutchr-backend-secrets.
       - name: backup.enabled
-        value: "true"
+        value: 'true'
       - name: backup.offsite.enabled
-        value: "true"
+        value: 'true'
       - name: backup.offsite.bucket
         value: dutchr-backups
       - name: backup.offsite.endpointSecretKey
         value: backup-offsite-endpoint
-      # pg_dump must be at least the server's version; the shared Postgres runs 18.
       - name: backup.image
         value: postgres:18-alpine
       - name: frontend.image.repository
         value: ghcr.io/nitish-iiitd/dutchr-frontend-v2
         forceString: true
       - name: frontend.image.tag
-        value: sha-b22c817926062a9ffaf400655d6c282ed88a6fca
+        value: sha-2862a183c35c5324dd7e7af3cee9f85ae0cc77ce
         forceString: true
       - name: backend.image.repository
         value: ghcr.io/nitish-iiitd/dutchr-backend
         forceString: true
       - name: backend.image.tag
-        value: sha-b22c817926062a9ffaf400655d6c282ed88a6fca
+        value: sha-2862a183c35c5324dd7e7af3cee9f85ae0cc77ce
         forceString: true
   destination:
     server: https://kubernetes.default.svc
