@@ -67,8 +67,9 @@ spec:
               value: {{ .Values.backend.env.otelServiceName }}
             - name: OTEL_EXPORTER_OTLP_ENDPOINT
               value: {{ .Values.backend.env.otelExporterOtlpEndpoint }}
+            # No trace collector since the monitoring stack was removed (2026-12-09).
             - name: OTEL_TRACES_EXPORTER
-              value: "otlp"
+              value: "none"
           resources:
             requests:
               cpu: 100m

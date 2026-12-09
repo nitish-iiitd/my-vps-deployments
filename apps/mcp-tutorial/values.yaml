@@ -20,7 +20,7 @@ resources:
     cpu: 300m
     memory: 256Mi
 observability:
-  enabled: true
+  enabled: false  # The monitoring stack was removed on 2026-12-09.
   prometheus:
     scrape: true
     path: /metrics
