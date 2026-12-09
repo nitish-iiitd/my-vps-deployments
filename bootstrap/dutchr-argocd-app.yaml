@@ -16,6 +16,15 @@ spec:
         value: gemini
       - name: backend.geminiModel
         value: gemini-3.5-flash-lite
+      # Daily database backup, copied to Cloudflare R2. The R2 endpoint and keys are in dutchr-backend-secrets.
+      - name: backup.enabled
+        value: "true"
+      - name: backup.offsite.enabled
+        value: "true"
+      - name: backup.offsite.bucket
+        value: dutchr-backups
+      - name: backup.offsite.endpointSecretKey
+        value: backup-offsite-endpoint
       - name: frontend.image.repository
         value: ghcr.io/nitish-iiitd/dutchr-frontend-v2
         forceString: true
