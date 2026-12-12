@@ -26,12 +26,6 @@ spec:
         value: backup-offsite-endpoint
       - name: backup.image
         value: postgres:18-alpine
-      - name: traefik.rateLimit.sourceHeader
-        value: CF-Connecting-IP
-      - name: backend.clientIpHeader
-        value: CF-Connecting-IP
-      - name: traefik.cloudflareOnly.enabled
-        value: 'true'
       - name: frontend.image.repository
         value: ghcr.io/nitish-iiitd/dutchr-frontend-v2
         forceString: true
