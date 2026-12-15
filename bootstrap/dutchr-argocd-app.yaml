@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: git@github.com:nitish-iiitd/dutchr.git
-    targetRevision: d10b61b3ac1fc012a206dbf1380976062d7a2be0
+    targetRevision: 976c051803e694a351e53d67927997dcf5a17472
     path: Deployment/Helm/Dutchr
     helm:
       releaseName: dutchr
@@ -30,13 +30,13 @@ spec:
         value: ghcr.io/nitish-iiitd/dutchr-frontend-v2
         forceString: true
       - name: frontend.image.tag
-        value: sha-d10b61b3ac1fc012a206dbf1380976062d7a2be0
+        value: sha-976c051803e694a351e53d67927997dcf5a17472
         forceString: true
       - name: backend.image.repository
         value: ghcr.io/nitish-iiitd/dutchr-backend
         forceString: true
       - name: backend.image.tag
-        value: sha-d10b61b3ac1fc012a206dbf1380976062d7a2be0
+        value: sha-976c051803e694a351e53d67927997dcf5a17472
         forceString: true
   destination:
     server: https://kubernetes.default.svc
