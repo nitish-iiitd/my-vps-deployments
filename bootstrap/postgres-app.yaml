@@ -9,7 +9,9 @@ spec:
   sources:
     - repoURL: https://charts.bitnami.com/bitnami
       chart: postgresql
-      targetRevision: "*"
+      # Pinned: "*" restarted the production database on every new Bitnami chart
+      # release (ten times in three weeks). Bump this by hand when upgrading.
+      targetRevision: 18.12.34
       helm:
         releaseName: postgres
         valueFiles:
