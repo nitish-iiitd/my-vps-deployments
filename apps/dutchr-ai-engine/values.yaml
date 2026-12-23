@@ -1,0 +1,16 @@
+# Dutchr's speech-to-text (repo: nitish-iiitd/dutchr-ai-engine).
+# No ingress on purpose: apps in the cluster call http://dutchr-ai-engine.apps.svc.cluster.local with the API key.
+image: ghcr.io/nitish-iiitd/dutchr-ai-engine
+tag: sha-1ac274a3c83b25afcd859592de48ca94af61debf   # set by dutchr-ai-engine's CI
+port: 8800
+# Copies of the speech model. Each needs about 1 GB and transcribes one note at a time.
+speechCopies: 1
+# Must exist in the namespace (not in git): dutchr-ai-engine-secrets with ENGINE_API_KEY. Without it the app won't start.
+secretName: dutchr-ai-engine-secrets
+resources:
+  requests:
+    cpu: 250m
+    memory: 1Gi
+  limits:
+    cpu: "2"
+    memory: 1536Mi
