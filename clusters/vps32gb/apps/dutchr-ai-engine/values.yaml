@@ -1,6 +1,6 @@
 # Dutchr's speech-to-text (repo: nitish-iiitd/dutchr-ai-engine). All options: charts/app/values.yaml
 image: ghcr.io/nitish-iiitd/dutchr-ai-engine
-tag: not-built-yet   # set by dutchr-ai-engine's CI
+tag: sha-ebf49c8f981c0e8450e1176f594cb10c1d1e3fa1   # set by dutchr-ai-engine's CI
 port: 8800
 # Public because Dutchr runs on vps8gb. /v1 needs the API key; only /health is open.
 domain: ai-engine.apps.nitishsrivastava.dev
