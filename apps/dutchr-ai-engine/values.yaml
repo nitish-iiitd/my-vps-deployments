@@ -1,7 +1,7 @@
 # Dutchr's speech-to-text (repo: nitish-iiitd/dutchr-ai-engine).
 # No ingress on purpose: apps in the cluster call http://dutchr-ai-engine.apps.svc.cluster.local with the API key.
 image: ghcr.io/nitish-iiitd/dutchr-ai-engine
-tag: sha-bc22c610fa40f57f7a3e41f95fa1820a375883b5   # set by dutchr-ai-engine's CI
+tag: sha-bd4f4eabbcf8b2b2d651f85eea5335927307f423   # set by dutchr-ai-engine's CI
 port: 8800
 # Copies of the speech model. Each needs about 1 GB and transcribes one note at a time.
 speechCopies: 1
