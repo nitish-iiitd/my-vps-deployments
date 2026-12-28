@@ -32,6 +32,11 @@ spec:
         checksum/secrets: {{ toYaml .Values.secrets | sha256sum }}
       {{- end }}
     spec:
+      {{- if and .Values.noDowntime .Values.storage.size }}
+      securityContext:
+        seLinuxOptions:
+          level: {{ required "noDowntime with a disk needs storage.selinuxLevel" .Values.storage.selinuxLevel | quote }}
+      {{- end }}
       {{- with .Values.imagePullSecret }}
       imagePullSecrets:
         - name: {{ . }}

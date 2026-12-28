@@ -13,6 +13,7 @@ replicas: 1
 
 # Keep the app up during updates, even if it has a disk: the old copy serves until the new one is ready.
 # Both use the same disk for a few seconds, so only turn this on if the app can handle that (SQLite can).
+# With a disk, set storage.selinuxLevel too.
 # Also gives health checks 5 seconds instead of 1, so a short server pause doesn't take the app offline.
 noDowntime: false
 
@@ -39,6 +40,9 @@ imagePullSecret: ""
 storage:
   size: ""          # e.g. 1Gi
   mountPath: /data
+  # Needed with noDowntime. SELinux gives every copy a random label and locks other copies out of its disk.
+  # A fixed label lets the old and new copy share it. Use different numbers (0-1023) for each app.
+  selinuxLevel: ""  # e.g. s0:c100,c200
 
 resources:
   requests:

@@ -13,6 +13,7 @@ imagePullSecret: ghcr-pull
 storage:
   size: 1Gi
   mountPath: /data
+  selinuxLevel: s0:c293,c551
 
 env:
   DATABASE_PATH: /data/tambola.db
