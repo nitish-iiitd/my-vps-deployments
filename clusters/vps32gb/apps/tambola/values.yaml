@@ -1,0 +1,20 @@
+# Tambola (Housie) game (repo: nitish-iiitd/tambola). All options: charts/app/values.yaml
+image: ghcr.io/nitish-iiitd/tambola
+tag: not-built-yet   # set by tambola's CI
+port: 8000
+domain: tambola.apps.nitishsrivastava.dev
+healthPath: /health
+# Private GHCR image: pulled with the cluster's ghcr-pull login (platform/ghcr-pull.sealed.yaml).
+imagePullSecret: ghcr-pull
+
+# Small SQLite file with the codes of running games.
+storage:
+  size: 1Gi
+  mountPath: /data
+
+env:
+  DATABASE_PATH: /data/tambola.db
+
+secrets:
+  # Signs the session cookies. Changing it resets every running game.
+  SECRET_KEY: AgBSRgBhcgA5/eqACUbVK6RmE58X0Iir4irMmb7ak4Gq4P5eQ6ILs//9GfjJHpXJ9loZaPBSZQxwUkKkzm7zyLeZn4BnUbx7ncNsBnuAPsSJo2DAjjY1vq5hwmuSlvbd/DdHxO2KbqHG90qt+5KTfrB/246m+cEWKebIDO6pAhEHulcBhI4P4fZlf1zNWti2pKZFso4rfx0qarh2Ywkya7NItvYLC4netpFx08yyPXE/F+wHdJt2vePJVSb9klq3Uj9W+kdWnoqrXRQbp+rz4qwY+tkKf2y71LrhmqkAXSQEYIlze3WF7TaLh5uFjKbWLuDaP1UcVQ1H+mF/gJ5Q2cpSgFL9plirtSTTC7dZeJ9PeHSFMddtZTtQpl2U0c2XpsyVcYUmwKROmQNL8DZW4EycxFSQVwjISIpgnkuyWgr397JPfe2WSUfwJQH6ju0UTDuESXR+b5q+AfN6OryX7z7Yb7mUgoBq1oTLxfs0AVFRQDh8EsQ3fJLJ0EIPPiz09m+aAbq6Lnr1nu9Ml8k3VQXIYejSQWLYHHZFjGt/32Q8trMQbTMxb85WfiDRGKO+967742kKSch6mbRACao72pMDzqivV8/E4Wdy/I6XczmaVlCM4aIsiXhlyzAuBhaTH9sSD2Jx3kiqX5dgJZqZaRx5z+0gjYklEGLI8i+X5uxFNQaF//YGvlfngH17SQ6ZC6uTEhibnX+Onh/6hvRNSp4my/+QKTCxjZuc7m6/hxWf2NDb7KEWv9oLIXptzwy9DIi2ktQZcmhlxO7A5ML4W4vB
