@@ -11,6 +11,11 @@ port: 8000
 # How many copies to run.
 replicas: 1
 
+# Keep the app up during updates, even if it has a disk: the old copy serves until the new one is ready.
+# Both use the same disk for a few seconds, so only turn this on if the app can handle that (SQLite can).
+# Also gives health checks 5 seconds instead of 1, so a short server pause doesn't take the app offline.
+noDowntime: false
+
 # Public hostname. Gets HTTPS automatically. Leave empty to keep the app internal.
 domain: ""
 

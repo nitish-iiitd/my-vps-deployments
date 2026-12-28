@@ -60,7 +60,8 @@ Not yet backed up — see vps-manager's to-do list.
 
 ## Update / remove
 
-- **Update:** change `tag` (CI does this automatically) and push. Rolling update, no downtime.
+- **Update:** change `tag` (CI does this automatically) and push. Rolling update, no downtime. An app with a
+  disk is stopped first and is offline for about 25 seconds, unless its values set `noDowntime: true`.
 - **Roll back:** `git revert` the commit that changed the tag.
 - **Remove:** delete the app's folder and push. Its disk (if any) is deleted too.
 

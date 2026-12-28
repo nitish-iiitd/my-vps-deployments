@@ -6,8 +6,16 @@ metadata:
     app: {{ .Release.Name }}
 spec:
   replicas: {{ .Values.replicas }}
-  {{- if .Values.storage.size }}
-  # A disk can only be attached to one copy at a time: stop the old one before starting the new.
+  {{- if .Values.noDowntime }}
+  # Start the new copy first, and stop the old one only when the new one is ready.
+  # Both can use the disk because they run on the same server.
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  {{- else if .Values.storage.size }}
+  # Two copies writing to one disk could damage the data: stop the old one before starting the new.
   strategy:
     type: Recreate
   {{- end }}
@@ -46,18 +54,31 @@ spec:
             - secretRef:
                 name: {{ .Release.Name }}-secrets
           {{- end }}
+          {{- if .Values.noDowntime }}
+          lifecycle:
+            preStop:
+              # Keep answering until Traefik has stopped sending visitors to this copy.
+              sleep:
+                seconds: 10
+          {{- end }}
           {{- with .Values.healthPath }}
           readinessProbe:
             httpGet:
               path: {{ . }}
               port: http
             periodSeconds: 10
+            {{- if $.Values.noDowntime }}
+            timeoutSeconds: 5
+            {{- end }}
           livenessProbe:
             httpGet:
               path: {{ . }}
               port: http
             initialDelaySeconds: 30
             periodSeconds: 20
+            {{- if $.Values.noDowntime }}
+            timeoutSeconds: 5
+            {{- end }}
           {{- end }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}

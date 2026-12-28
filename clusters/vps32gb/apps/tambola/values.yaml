@@ -4,6 +4,8 @@ tag: sha-c820035d0621e40a7eeb4cf4f3de310e57e79048   # set by tambola's CI
 port: 8000
 domain: tambola.apps.nitishsrivastava.dev
 healthPath: /health
+# People may be playing during an update.
+noDowntime: true
 # Private GHCR image: pulled with the cluster's ghcr-pull login (platform/ghcr-pull.sealed.yaml).
 imagePullSecret: ghcr-pull
 
