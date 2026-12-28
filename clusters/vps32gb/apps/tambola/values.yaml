@@ -1,6 +1,6 @@
 # Tambola (Housie) game (repo: nitish-iiitd/tambola). All options: charts/app/values.yaml
 image: ghcr.io/nitish-iiitd/tambola
-tag: sha-744f37c875d71024c234c67a00d346745c2a30d5   # set by tambola's CI
+tag: sha-c820035d0621e40a7eeb4cf4f3de310e57e79048   # set by tambola's CI
 port: 8000
 domain: tambola.apps.nitishsrivastava.dev
 healthPath: /health
